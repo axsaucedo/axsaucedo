@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 358 734" width="358" height="734" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
 <text x="0.0" y="22.0" font-size="22" fill="#f0f6fc" text-anchor="start" font-weight="600">27,125</text>
-<text x="0.0" y="39.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">total in the last year</text>
-<text x="126.0" y="22.0" font-size="22" fill="#f0f6fc" text-anchor="start" font-weight="600">16,306</text>
-<text x="126.0" y="39.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">best week, from 20 Dec</text>
-<text x="254.0" y="22.0" font-size="22" fill="#f0f6fc" text-anchor="start" font-weight="600">6,222</text>
-<text x="254.0" y="39.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">best day, 24 Dec</text>
+<text x="0.0" y="39.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">total in a year</text>
+<text x="118.0" y="22.0" font-size="22" fill="#f0f6fc" text-anchor="start" font-weight="600">16,306</text>
+<text x="118.0" y="39.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">best week, 20 to 26 Dec</text>
+<text x="256.0" y="22.0" font-size="22" fill="#f0f6fc" text-anchor="start" font-weight="600">6,222</text>
+<text x="256.0" y="39.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">best day, 24 Dec</text>
 <rect x="0.0" y="66.0" width="23.7" height="19.0" rx="3" fill="#033a16"/>
 <text x="11.9" y="79.1" font-size="10" fill="#f0f6fc" text-anchor="middle" font-weight="600">5</text>
 <rect x="0.0" y="87.0" width="23.7" height="19.0" rx="3" fill="#033a16"/>
@@ -740,11 +740,11 @@
 <rect x="231.4" y="648.0" width="23.7" height="19.0" rx="3" fill="#2ea043"/>
 <text x="243.3" y="661.1" font-size="10" fill="#0d1117" text-anchor="middle" font-weight="600">324</text>
 <rect x="231.4" y="669.0" width="23.7" height="19.0" rx="3" fill="#56d364"/>
-<text x="243.3" y="682.1" font-size="10" fill="#0d1117" text-anchor="middle" font-weight="600">6222</text>
+<text x="243.3" y="681.6" font-size="8.6" fill="#0d1117" text-anchor="middle" font-weight="600">6222</text>
 <rect x="231.4" y="690.0" width="23.7" height="19.0" rx="3" fill="#56d364"/>
-<text x="243.3" y="703.1" font-size="10" fill="#0d1117" text-anchor="middle" font-weight="600">5795</text>
+<text x="243.3" y="702.6" font-size="8.6" fill="#0d1117" text-anchor="middle" font-weight="600">5795</text>
 <rect x="231.4" y="711.0" width="23.7" height="19.0" rx="3" fill="#56d364"/>
-<text x="243.3" y="724.1" font-size="10" fill="#0d1117" text-anchor="middle" font-weight="600">2431</text>
+<text x="243.3" y="723.6" font-size="8.6" fill="#0d1117" text-anchor="middle" font-weight="600">2431</text>
 <rect x="257.1" y="585.0" width="23.7" height="19.0" rx="3" fill="#56d364"/>
-<text x="269.0" y="598.1" font-size="10" fill="#0d1117" text-anchor="middle" font-weight="600">1977</text>
+<text x="269.0" y="597.6" font-size="8.6" fill="#0d1117" text-anchor="middle" font-weight="600">1977</text>
 </svg>

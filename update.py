@@ -59,8 +59,8 @@ def figures(days, c, places, y):
     for day, n in days.items():
         weeks[week_of(day)] = weeks.get(week_of(day), 0) + n
     week, best = max(weeks, key=weeks.get), max(days, key=days.get)
-    rows = [(sum(days.values()), "total in the last year"),
-            (weeks[week], f"best week, from {date(week)}"),
+    rows = [(sum(days.values()), "total in a year"),
+            (weeks[week], f"best week, {week.day} to {date(week + datetime.timedelta(6))}" if week.day < 25 else f"best week, from {date(week)}"),
             (days[best], f"best day, {date(best)}")]
     out = []
     for x, (n, words) in zip(places, rows):
@@ -87,9 +87,9 @@ def graph(days, c, width, top, strips, high, size):
         x, y = column * pitch, top + strip * (7 * high + 26) + 16
         if day.day == 1:
             out.append(text(x, y - 5, f"{day:%b}", 11, c["soft"]))
-        i, y = level(n), y + row * high
+        i, y, fit = level(n), y + row * high, size * (0.86 if n >= 1000 else 1)
         out += [box(x, y, pitch - 2, high - 2, c["fill"][i], 3),
-                text(x + pitch / 2 - 1, y + high / 2 - 1 + size * 0.36, n, size, c["on"][i], "middle", 600)]
+                text(x + pitch / 2 - 1, y + high / 2 - 1 + fit * 0.36, n, fit, c["on"][i], "middle", 600)]
     return out, top + strips * (7 * high + 26) - 8
 
 
@@ -100,7 +100,7 @@ def wide(days, c):
 
 def phone(days, c):
     parts, bottom = graph(days, c, 360, 50, strips=4, high=21, size=10)
-    return 358, bottom, figures(days, c, [0, 126, 254], 22) + parts
+    return 358, bottom, figures(days, c, [0, 118, 256], 22) + parts
 
 
 def stars(match):
