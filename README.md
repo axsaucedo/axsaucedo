@@ -8,11 +8,13 @@
 [![Website Badge](https://img.shields.io/badge/-Website-e4405f?style=flat-square&logo=Website&logoColor=white)](https://ethical.institute/)
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="graph/phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="graph/phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="graph/wide-dark.svg">
-  <img alt="My GitHub contributions of the last year, with the number of each day" src="graph/wide-light.svg" width="100%">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="figures/phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/wide-dark.svg">
+  <img alt="My GitHub contributions of the last year: total, best week and best day" src="figures/wide-light.svg" width="100%">
 </picture>
+
+![My GitHub contributions of the last year, with the number of each day](https://gitlyy.vercel.app/api/contribution?username=axsaucedo&hide_border=true)
 
 # Projects
 

@@ -1,7 +1,7 @@
-"""Draw the contribution graph with the number of each day:  python3 update.py axsaucedo
+"""Draw the line of figures above the graph, total, best week and best day:  python3 update.py axsaucedo
 
-It reads the public contributions page of GitHub and writes graph/{wide,phone}-{light,dark}.svg. The day of
-the run is left out, since it is not over. It needs no token and no package.
+It reads the public contributions page of GitHub and writes figures/{wide,phone}-{light,dark}.svg. The day
+of the run is left out, since it is not over. It needs no token and no package.
 """
 import datetime
 import pathlib
@@ -9,12 +9,8 @@ import re
 import sys
 import urllib.request
 
-LIGHT = dict(text="#1f2328", soft="#59636e", fill=["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
-             on=["#59636e", "#1f2328", "#1f2328", "#ffffff", "#ffffff"])
-DARK = dict(text="#f0f6fc", soft="#9198a1", fill=["#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"],
-            on=["#9198a1", "#f0f6fc", "#ffffff", "#0d1117", "#0d1117"])
-STEPS = [1, 10, 100, 1000]
-LABELS = ["0", "1+", "10+", "100+", "1,000+"]
+COLORS = {"light": ("#1f2328", "#59636e"), "dark": ("#f0f6fc", "#9198a1")}
+SHAPES = {"wide": (846, [0, 230, 460]), "phone": (358, [0, 118, 256])}
 
 
 def read(user):
@@ -31,87 +27,32 @@ def read(user):
     return {day: n for day, n in sorted(days.items()) if day < today}
 
 
-def level(n):
-    return sum(n >= step for step in STEPS)
-
-
-def text(x, y, words, size, color, anchor="start", weight=400):
-    return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{color}" text-anchor="{anchor}" font-weight="{weight}">{words}</text>'
-
-
-def box(x, y, w, h, color, r):
-    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{color}"/>'
-
-
 def date(day):
     return f"{day.day} {day:%b}"
 
 
-def week_of(day):
-    return day - datetime.timedelta((day.weekday() + 1) % 7)
-
-
-def figures(days, c, places, y):
-    weeks = {}
+def figures(days):
+    weeks = {}  # from Sunday to Saturday, as the columns of the graph
     for day, n in days.items():
-        weeks[week_of(day)] = weeks.get(week_of(day), 0) + n
+        sunday = day - datetime.timedelta((day.weekday() + 1) % 7)
+        weeks[sunday] = weeks.get(sunday, 0) + n
     week, best = max(weeks, key=weeks.get), max(days, key=days.get)
-    rows = [(sum(days.values()), "total in a year"),
-            (weeks[week], f"best week, {week.day} to {date(week + datetime.timedelta(6))}" if week.day < 25 else f"best week, from {date(week)}"),
-            (days[best], f"best day, {date(best)}")]
-    out = []
-    for x, (n, words) in zip(places, rows):
-        out += [text(x, y, f"{n:,}", 22, c["text"], weight=600), text(x, y + 17, words, 11, c["soft"])]
-    return out
+    return [(sum(days.values()), f"total, year to {date(max(days))}"),
+            (weeks[week], f"best week, from {date(week)}"), (days[best], f"best day, {date(best)}")]
 
 
-def legend(c, right, y):
-    out, x = [], right - 5 * 48
-    for i, words in enumerate(LABELS):
-        out += [box(x, y - 9, 10, 10, c["fill"][i], 2), text(x + 14, y, words, 10, c["soft"])]
-        x += 48
-    return out
+def draw(rows, width, places, strong, soft):
+    parts = [f'<text x="{x}" y="22" font-size="22" font-weight="600" fill="{strong}">{n:,}</text>'
+             f'<text x="{x}" y="39" font-size="11" fill="{soft}">{words}</text>' for x, (n, words) in zip(places, rows)]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 44" width="{width}" height="44" '
+            'font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">'
+            + "".join(parts) + "</svg>\n")
 
 
-def graph(days, c, width, top, strips, high, size):
-    """Every day is a box with its number, a week is a column. The year is cut into strips, the oldest first."""
-    start = week_of(min(days))
-    columns = -(-((max(days) - start).days // 7 + 1) // strips)
-    pitch, out = width / columns, []
-    for day, n in days.items():
-        week, row = divmod((day - start).days, 7)
-        strip, column = divmod(week, columns)
-        x, y = column * pitch, top + strip * (7 * high + 26) + 16
-        if day.day == 1:
-            out.append(text(x, y - 5, f"{day:%b}", 11, c["soft"]))
-        i, y, fit = level(n), y + row * high, size * (0.86 if n >= 1000 else 1)
-        out += [box(x, y, pitch - 2, high - 2, c["fill"][i], 3),
-                text(x + pitch / 2 - 1, y + high / 2 - 1 + fit * 0.36, n, fit, c["on"][i], "middle", 600)]
-    return out, top + strips * (7 * high + 26) - 8
-
-
-def wide(days, c):
-    parts, bottom = graph(days, c, 848, 50, strips=2, high=22, size=11.5)
-    return 846, bottom, figures(days, c, [0, 190, 380], 22) + legend(c, 846, 22) + parts
-
-
-def phone(days, c):
-    parts, bottom = graph(days, c, 360, 50, strips=4, high=21, size=10)
-    return 358, bottom, figures(days, c, [0, 118, 256], 22) + parts
-
-
-def main(user):
-    days = read(user)
-    folder = pathlib.Path(__file__).parent / "graph"
-    folder.mkdir(exist_ok=True)
-    for shape in (wide, phone):
-        for name, colors in (("light", LIGHT), ("dark", DARK)):
-            w, h, parts = shape(days, colors)
-            (folder / f"{shape.__name__}-{name}.svg").write_text(
-                f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h:.0f}" width="{w}" height="{h:.0f}" '
-                f'font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">\n'
-                + "\n".join(parts) + "\n</svg>\n")
-    print(f"{sum(days.values()):,} contributions on {len(days)} days, {min(days)} to {max(days)}")
-
-
-main(sys.argv[1])
+rows = figures(read(sys.argv[1]))
+folder = pathlib.Path(__file__).parent / "figures"
+folder.mkdir(exist_ok=True)
+for shape, (width, places) in SHAPES.items():
+    for name, colors in COLORS.items():
+        (folder / f"{shape}-{name}.svg").write_text(draw(rows, width, places, *colors))
+print(rows)
