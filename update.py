@@ -42,7 +42,7 @@ def figures(days):
 
 
 def draw(rows, width, places, strong, soft):
-    parts = [f'<text x="{x}" y="22" font-size="22" font-weight="600" fill="{strong}">{n:,}</text>'
+    parts = [f'<text x="{x}" y="22" font-size="14" font-weight="600" fill="{strong}">{n:,}</text>'
              f'<text x="{x}" y="39" font-size="11" fill="{soft}">{words}</text>' for x, (n, words) in zip(places, rows)]
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 44" width="{width}" height="44" '
             'font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">'
