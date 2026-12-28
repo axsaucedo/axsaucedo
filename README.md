@@ -11,7 +11,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="graph/phone-dark.svg">
   <source media="(max-width: 600px)" srcset="graph/phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="graph/wide-dark.svg">
-  <img alt="My GitHub contributions of the last year, with the numbers of the last days" src="graph/wide-light.svg" width="100%">
+  <img alt="My GitHub contributions of the last year, with the number of each day" src="graph/wide-light.svg" width="100%">
 </picture>
 
 # Projects
@@ -30,9 +30,24 @@
 * [NeoVIM Power Mode Plugin](https://github.com/axsaucedo/neovim-power-mode) ★ 98 - Power Mode / Chaos Mode style animations for your neovim (because why not?)
 * [Pydantic AI Server](https://github.com/axsaucedo/pydantic-ai-server) ★ 26 - Pydantic AI Server with support for A2A, autonomous runs, async execution, completions API, opentracing and kubernetes scaling.
 
+## Working with Coding Agents
+
+* [phantom-harness](https://github.com/axsaucedo/phantom-harness) - One file describes a piece of work; the harness gives it to a coding agent, runs the checks itself and merges when they pass
+* [phantom-nightshift](https://github.com/axsaucedo/phantom-nightshift) - Approved work for coding agents, run through the night in panes of phactory
+* [phamiliar](https://github.com/axsaucedo/phamiliar) - A small ghost that floats over the panes of phactory and says which agent waits for you
+* [phorest](https://github.com/axsaucedo/phorest) - Many git worktrees at once: list, make, enter, land and remove them, and get back what was removed
+* [phossil](https://github.com/axsaucedo/phossil) - See what your coding agents did: search and read the sessions of Claude Code, Codex and Copilot in a terminal
+* [chaos-ghost](https://github.com/axsaucedo/chaos-ghost) - Plants small known faults in a copy of your project and counts how many your own checks catch
+* [intent-check](https://github.com/axsaucedo/intent-check) - Two skills for coding agents: write down what a project promises, and check whether code, docs and tests keep it
+
 ## In the Terminal
 
+* [phactbook](https://github.com/axsaucedo/phactbook) - Markdown knowledge bases in git, for a person in a terminal browser and for agents through JSON commands
+* [phootprint](https://github.com/axsaucedo/phootprint) - A fast disk usage explorer for the terminal on macOS that also says what a delete frees
 * [rustvim](https://github.com/axsaucedo/rustvim) - A micro version of Neovim's editing in Rust: a small terminal editor and an engine without dependencies
+* [phantom-engine](https://github.com/axsaucedo/phantom-engine) - A 2D engine that draws scenes, text and vector shapes in a terminal pane
+* [phantom-render](https://github.com/axsaucedo/phantom-render) - A renderer for glTF scenes that shows them in your terminal as real pixels
+* [terminal-page-engine](https://github.com/axsaucedo/terminal-page-engine) - A small browser engine for the terminal: HTML and CSS as a page, with the keys of Vim
 
 ## Spotlight - Former Author / Maintainer
 
