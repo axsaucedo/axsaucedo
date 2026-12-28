@@ -34,6 +34,7 @@
 
 ## Working with Coding Agents
 
+* [phactory](https://github.com/axsaucedo/phactory) ![stars](https://img.shields.io/github/stars/axsaucedo/phactory.svg) - An agent-first terminal multiplexer: the phantom factory
 * [phantom-harness](https://github.com/axsaucedo/phantom-harness) ![stars](https://img.shields.io/github/stars/axsaucedo/phantom-harness.svg) - One file describes a piece of work; the harness gives it to a coding agent, runs the checks itself and merges when they pass
 * [phantom-nightshift](https://github.com/axsaucedo/phantom-nightshift) ![stars](https://img.shields.io/github/stars/axsaucedo/phantom-nightshift.svg) - Approved work for coding agents, run through the night in panes of phactory
 * [phamiliar](https://github.com/axsaucedo/phamiliar) ![stars](https://img.shields.io/github/stars/axsaucedo/phamiliar.svg) - A small ghost that floats over the panes of phactory and says which agent waits for you
@@ -47,6 +48,8 @@
 * [phactbook](https://github.com/axsaucedo/phactbook) ![stars](https://img.shields.io/github/stars/axsaucedo/phactbook.svg) - Markdown knowledge bases in git, for a person in a terminal browser and for agents through JSON commands
 * [phootprint](https://github.com/axsaucedo/phootprint) ![stars](https://img.shields.io/github/stars/axsaucedo/phootprint.svg) - A fast disk usage explorer for the terminal on macOS that also says what a delete frees
 * [rustvim](https://github.com/axsaucedo/rustvim) ![stars](https://img.shields.io/github/stars/axsaucedo/rustvim.svg) - A micro version of Neovim's editing in Rust: a small terminal editor and an engine without dependencies
+* [md-editor](https://github.com/axsaucedo/md-editor) ![stars](https://img.shields.io/github/stars/axsaucedo/md-editor.svg) - A Markdown editor for the terminal that looks like the finished page, with Vim's keys
+* [micro-mermaid](https://github.com/axsaucedo/micro-mermaid) ![stars](https://img.shields.io/github/stars/axsaucedo/micro-mermaid.svg) - A small Mermaid renderer in Rust that gives back shapes to draw
 * [phantom-engine](https://github.com/axsaucedo/phantom-engine) ![stars](https://img.shields.io/github/stars/axsaucedo/phantom-engine.svg) - A 2D engine that draws scenes, text and vector shapes in a terminal pane
 * [phantom-render](https://github.com/axsaucedo/phantom-render) ![stars](https://img.shields.io/github/stars/axsaucedo/phantom-render.svg) - A renderer for glTF scenes that shows them in your terminal as real pixels
 * [terminal-page-engine](https://github.com/axsaucedo/terminal-page-engine) ![stars](https://img.shields.io/github/stars/axsaucedo/terminal-page-engine.svg) - A small browser engine for the terminal: HTML and CSS as a page, with the keys of Vim
