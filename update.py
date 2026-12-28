@@ -1,12 +1,9 @@
-"""Bring the numbers of the profile page up to date:  python3 update.py axsaucedo
+"""Draw the contribution graph with the number of each day:  python3 update.py axsaucedo
 
-It draws graph/{wide,phone}-{light,dark}.svg from the public contributions page of GitHub, without the day
-of the run, since it is not over. It writes the stars behind each link of README.md that has a ★.
-It needs no package. GITHUB_TOKEN is used for the stars if it is there, since GitHub allows more calls with it.
+It reads the public contributions page of GitHub and writes graph/{wide,phone}-{light,dark}.svg. The day of
+the run is left out, since it is not over. It needs no token and no package.
 """
 import datetime
-import json
-import os
 import pathlib
 import re
 import sys
@@ -103,13 +100,6 @@ def phone(days, c):
     return 358, bottom, figures(days, c, [0, 118, 256], 22) + parts
 
 
-def stars(match):
-    head = {"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]} if os.environ.get("GITHUB_TOKEN") else {}
-    request = urllib.request.Request("https://api.github.com/repos/" + match[2], headers=head)
-    n = json.load(urllib.request.urlopen(request, timeout=60))["stargazers_count"]
-    return f"{match[1]} ★ {n / 1000:.1f}k" if n >= 1000 else f"{match[1]} ★ {n}"
-
-
 def main(user):
     days = read(user)
     folder = pathlib.Path(__file__).parent / "graph"
@@ -121,8 +111,6 @@ def main(user):
                 f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h:.0f}" width="{w}" height="{h:.0f}" '
                 f'font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">\n'
                 + "\n".join(parts) + "\n</svg>\n")
-    readme = pathlib.Path(__file__).parent / "README.md"
-    readme.write_text(re.sub(r"(\(https://github\.com/([\w.-]+/[\w.-]+)/?\)) ★ [\d.]+k?", stars, readme.read_text()))
     print(f"{sum(days.values()):,} contributions on {len(days)} days, {min(days)} to {max(days)}")
 
 
