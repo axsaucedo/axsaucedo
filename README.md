@@ -7,25 +7,44 @@
 [![Youtube Badge](https://img.shields.io/badge/-Youtube-cd201f?style=flat-square&logo=Youtube&logoColor=white)](https://www.youtube.com/playlist?list=PL7F3ZwS1Ae8UJIbFB_yBFUSe3cNtpZObi)
 [![Website Badge](https://img.shields.io/badge/-Website-e4405f?style=flat-square&logo=Website&logoColor=white)](https://ethical.institute/)
 
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="graph/phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="graph/phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="graph/wide-dark.svg">
+  <img alt="My GitHub contributions of the last year, with the numbers of the last days" src="graph/wide-light.svg" width="100%">
+</picture>
+
 # Projects
 
 <!--Tags: <img src="https://img.shields.io/badge/-A-9B59B6?style=plastic" height="15" /> = Author <img src="https://img.shields.io/badge/-M-2C3E50?style=plastic" height="15" /> = Maintainer <img src="https://img.shields.io/badge/-C-ECF0F1?style=plastic" height="15" /> = Contributor-->
 
 ## Spotlight - Active Author / Maintainer
 
-* [KAOS](https://github.com/axsaucedo/kaos) ![](https://img.shields.io/github/stars/axsaucedo/kaos.svg?cacheSeconds=86400) - K8s Agent Orchestration System: Managing the KAOS in your large-scale distributed multi-agent systems
-* [Prod ML List](https://github.com/EthicalML/awesome-production-machine-learning) ![](https://img.shields.io/github/stars/EthicalML/awesome-production-machine-learning.svg?cacheSeconds=86400) -  Curated list of frameworks for production ML
-* [AI Policy List](https://github.com/EthicalML/awesome-artificial-intelligence-regulation) ![](https://img.shields.io/github/stars/EthicalML/awesome-artificial-intelligence-regulation.svg?cacheSeconds=86400) -  Mapping the ecosystem of AI guidelines, principles, standards, regulation, etc
-* [Vulkan Kompute](https://github.com/KomputeProject/kompute) ![](https://img.shields.io/github/stars/KomputeProject/kompute.svg?cacheSeconds=86400) - General Purpose GPU Acceleration Framework on the Vulkan SDK (compatible with 1000+ GPUs) - part of Linux Foundation 
-* [Agent DuckDB Plugin](https://github.com/axsaucedo/agent_data_duckdb) ![](https://img.shields.io/github/stars/axsaucedo/agent_data_duckdb.svg?cacheSeconds=86400) - DuckDB plugin for Claude/Copilot data to query, search and explain your agent sessions.
-* [NeoVIM Power Mode Plugin](https://github.com/axsaucedo/neovim-power-mode) ![](https://img.shields.io/github/stars/axsaucedo/neovim-power-mode.svg?cacheSeconds=10) - Power Mode / Chaos Mode style animations for your neovim (because why not?)
-* [Pydantic AI Server](https://github.com/axsaucedo/pydantic-ai-server) ![](https://img.shields.io/github/stars/axsaucedo/pydantic-ai-server.svg?cacheSeconds=86400) - Pydantic AI Server with support for A2A, autonomous runs, async execution, completions API, opentracing and kubernetes scaling.
+* [KAOS](https://github.com/axsaucedo/kaos) ★ 288 - K8s Agent Orchestration System: Managing the KAOS in your large-scale distributed multi-agent systems
+* [Prod ML List](https://github.com/EthicalML/awesome-production-machine-learning) ★ 21.2k -  Curated list of frameworks for production ML
+* [AI Policy List](https://github.com/EthicalML/awesome-artificial-intelligence-regulation) ★ 1.5k -  Mapping the ecosystem of AI guidelines, principles, standards, regulation, etc
+* [Agentic Systems List](https://github.com/EthicalML/awesome-production-agentic-systems) ★ 190 - Curated list of open source libraries to deploy, monitor, version and scale agentic systems
+* [Agentic Engineering List](https://github.com/EthicalML/awesome-agentic-engineering-resources) ★ 145 - Curated list of articles, books, courses, papers and playbooks on agentic engineering
+* [Vulkan Kompute](https://github.com/KomputeProject/kompute) ★ 2.6k - General Purpose GPU Acceleration Framework on the Vulkan SDK (compatible with 1000+ GPUs) - part of Linux Foundation 
+* [Agent DuckDB Plugin](https://github.com/axsaucedo/agent_data_duckdb) ★ 31 - DuckDB plugin for Claude/Copilot data to query, search and explain your agent sessions.
+* [NeoVIM Power Mode Plugin](https://github.com/axsaucedo/neovim-power-mode) ★ 98 - Power Mode / Chaos Mode style animations for your neovim (because why not?)
+* [Pydantic AI Server](https://github.com/axsaucedo/pydantic-ai-server) ★ 26 - Pydantic AI Server with support for A2A, autonomous runs, async execution, completions API, opentracing and kubernetes scaling.
+
+## In the Terminal
+
+* [rustvim](https://github.com/axsaucedo/rustvim) - A micro version of Neovim's editing in Rust: a small terminal editor and an engine without dependencies
 
 ## Spotlight - Former Author / Maintainer
 
-* [Seldon Core](https://github.com/SeldonIO/seldon-core/) ![](https://img.shields.io/github/stars/SeldonIO/seldon-core.svg?cacheSeconds=86400) - Real-time machine learning serving & orchestration framework with millions of ML models deployed using this framework.
-* [MLServer](https://github.com/SeldonIO/MLServer) ![](https://img.shields.io/github/stars/SeldonIO/MLServer.svg?cacheSeconds=86400) - Machine learning inference server that supports multi-model / multi-framework loading; it's one of the [default backends for MLFlow](https://mlflow.org/docs/latest/ml/deployment/deploy-model-locally/#serving-frameworks)
-* [XAI Framework](https://github.com/EthicalML/xai) ![](https://img.shields.io/github/stars/EthicalML/xai.svg?cacheSeconds=86400) - One of the earlier explainability frameworks for machine learning
+* [Seldon Core](https://github.com/SeldonIO/seldon-core/) ★ 4.8k - Real-time machine learning serving & orchestration framework with millions of ML models deployed using this framework.
+* [MLServer](https://github.com/SeldonIO/MLServer) ★ 910 - Machine learning inference server that supports multi-model / multi-framework loading; it's one of the [default backends for MLFlow](https://mlflow.org/docs/latest/ml/deployment/deploy-model-locally/#serving-frameworks)
+* [XAI Framework](https://github.com/EthicalML/xai) ★ 1.3k - One of the earlier explainability frameworks for machine learning
+
+## Talks and Examples
+
+* [Flawed ML Security](https://github.com/EthicalML/fml-security) ★ 125 - Practical examples of security flaws in machine learning systems, and how to fix them
+* [Kafka Spark Streaming](https://github.com/EthicalML/kafka-spark-streaming-zeppelin-docker) ★ 120 - One click docker-compose with Kafka, Spark Streaming, Zeppelin and monitoring
+* [Explainability and Bias](https://github.com/EthicalML/explainability-and-bias) ★ 105 - Slides and notebooks on explainability and bias in machine learning
 
 ## Others - Random Side-Projects
 
@@ -36,3 +55,11 @@
 * [AgenticScript](https://github.com/axsaucedo/agenticscript) - Attempt to build a programming language where everything is an agent
 * [Firefox Summarisation Extension](https://github.com/axsaucedo/firefox-extension-llm-summary) - Simple firefox extension that summarises the content on a website using local LLM proxy
 * [ASCIINova](https://github.com/axsaucedo/asciinova) - ASCII Banner generator with TUI visualiser
+* [KAOS UI](https://github.com/axsaucedo/kaos-ui) - Dashboard to manage the agents, MCP servers and model APIs that run on KAOS
+* [jrpcx](https://github.com/axsaucedo/jrpcx) - Python JSON-RPC 2.0 client inspired by httpx, for protocols like MCP and A2A
+* [Tmuxwright](https://github.com/axsaucedo/tmuxwright) - End-to-end tests for terminal programs, driven inside an isolated tmux pane (early)
+* [Claude Power Mode](https://github.com/axsaucedo/claude-power-mode-plugin) - Particles, combo counter and screen shake on your Mac while Claude Code edits your code
+* [Copilot Session Picker](https://github.com/axsaucedo/copilot-session-starter) - Browse, preview and resume your Copilot CLI sessions with fzf
+* [Coding Agent from Scratch](https://github.com/axsaucedo/coding-agent-from-scratch) - Teaches how a coding agent works in 6 phases, from a plain LLM call to a full agent
+* [GRPO Fine-Tuning](https://github.com/axsaucedo/grpo-fine-tuning) - Notebooks that fine-tune a small LLM with GRPO on a Mac
+* [Zig Database](https://github.com/axsaucedo/zig-database-from-scratch) - The SQLite clone tutorial ported from C to Zig, one module per phase
