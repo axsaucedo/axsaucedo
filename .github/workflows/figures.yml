@@ -1,5 +1,7 @@
 name: figures
 on:
+  schedule:
+    - cron: "20 0 * * *" # every day, soon after midnight UTC
   workflow_dispatch:
 permissions:
   contents: write
