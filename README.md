@@ -14,7 +14,10 @@
   <img alt="My GitHub contributions of the last year: total, best week and best day" src="figures/wide-light.svg" width="100%">
 </picture>
 
-![My GitHub contributions of the last year, with the number of each day](https://gitlyy.vercel.app/api/contribution?username=axsaucedo&hide_border=true)
+<picture>
+  <source media="(max-width: 600px)" srcset="figures/graph-phone.svg">
+  <img alt="My GitHub contributions of the last 6 months, with the number of each day" src="figures/graph-wide.svg" width="100%">
+</picture>
 
 # Projects
 
