@@ -61,9 +61,13 @@ def draw(rows, width, places, strong, soft):
 def graph(days, levels, width, strips):
     first = sunday(max(days)) - datetime.timedelta(7 * (WEEKS - 1))
     shown = {day: n for day, n in days.items() if day >= first}
-    columns, left, top = WEEKS // strips, 38, 72
-    step = (width - left - 10) / columns
-    box, strip = step - 3, 7 * step + 26
+    columns, left, top = WEEKS // strips, 29, 72
+    step = (width - left - 6) / columns
+    box = step - 2
+    # all numbers have 1 size, at which the longest fits: a bold digit of Arial is .556 of its size wide
+    size = (box - 2) / (.556 * max(4, len(str(max(shown.values())))))
+    high = size * 1.65
+    row, strip = high + 2, 7 * (high + 2) + 26
     bottom = top + strips * strip
 
     def place(column):
@@ -85,16 +89,15 @@ def graph(days, levels, width, strips):
         if names or column % columns == 0 and start.day < 16:
             parts.append(text(x, y - 7, 11, "#8b949e", f"{(names or [start])[0]:%b}"))
         if column % columns == 0:
-            parts += [text(left - 7, y + row * step + box / 2 + 4, 11, "#8b949e", name, ' text-anchor="end"')
-                      for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri"))]
+            parts += [text(left - 5, y + n * row + high / 2 + 3.5, 10, "#8b949e", name, ' text-anchor="end"')
+                      for n, name in ((1, "Mon"), (3, "Wed"), (5, "Fri"))]
     for day, n in shown.items():
         x, y = place((day - first).days // 7)
-        y += (day - first).days % 7 * step
-        size = min(box * .6, box * .92 / (.6 * len(str(n))))  # a digit in monospace is .6 of its size wide
+        y += (day - first).days % 7 * row
         color = "#484f58" if n == 0 else "#0d1117" if levels[day] > 2 else "#e6edf3"
-        parts += [f'<rect x="{x:.1f}" y="{y:.1f}" width="{box:.1f}" height="{box:.1f}" rx="3" fill="{GREENS[levels[day]]}"/>',
-                  text(x + box / 2, y + box / 2 + size * .35, size, color, n,
-                       ' text-anchor="middle" font-family="monospace" font-weight="700"')]
+        parts += [f'<rect x="{x:.1f}" y="{y:.1f}" width="{box:.1f}" height="{high:.1f}" rx="3" fill="{GREENS[levels[day]]}"/>',
+                  text(x + box / 2, y + high / 2 + size * .36, size, color, n,
+                       ' text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700"')]
     parts.append(text(left, bottom + 4, 11, "#8b949e", "Less"))
     parts += [f'<rect x="{left + 31 + 17 * n}" y="{bottom - 7:.1f}" width="14" height="14" rx="3" fill="{green}"/>'
               for n, green in enumerate(GREENS)]
