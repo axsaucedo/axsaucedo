@@ -38,7 +38,7 @@
 ## Working with Coding Agents
 
 * [phactory](https://github.com/axsaucedo/phactory) - An agent-first terminal multiplexer: the phantom factory
-* [phantom-harness](https://github.com/axsaucedo/phantom-harness) - One file describes a piece of work; the harness gives it to a coding agent, runs the checks itself and merges when they pass
+* [test-harness-exploration](https://github.com/axsaucedo/test-harness-exploration) - One file describes a piece of work; the harness gives it to a coding agent, runs the checks itself and merges when they pass
 * [phantom-nightshift](https://github.com/axsaucedo/phantom-nightshift) - Approved work for coding agents, run through the night in panes of phactory
 * [phactory-floor](https://github.com/axsaucedo/phactory-floor) - One place in the terminal to read, comment on, answer and allow what your coding agents bring you
 * [phactory-metrics](https://github.com/axsaucedo/phactory-metrics) - How your coding agents do now: the last hour against your target, and what holds it up
