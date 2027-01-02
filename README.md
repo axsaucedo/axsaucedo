@@ -54,7 +54,7 @@
 * [phtop](https://github.com/axsaucedo/phtop) - What runs on your Mac, and which agent session started it
 * [phootprint](https://github.com/axsaucedo/phootprint) - A fast disk usage explorer for the terminal on macOS that also says what a delete frees
 * [rustvim](https://github.com/axsaucedo/rustvim) - A micro version of Neovim's editing in Rust: a small terminal editor and an engine without dependencies
-* [md-editor](https://github.com/axsaucedo/md-editor) - A Markdown editor for the terminal that looks like the finished page, with Vim's keys
+* [phantom-markdown](https://github.com/axsaucedo/phantom-markdown) - A Markdown editor for the terminal that looks like the finished page, with Vim's keys
 * [micro-mermaid](https://github.com/axsaucedo/micro-mermaid) - A small Mermaid renderer in Rust that gives back shapes to draw
 * [phantom-charts](https://github.com/axsaucedo/phantom-charts) - Charts for the terminal: painted where it shows pictures, in letters where it does not
 * [phantom-engine](https://github.com/axsaucedo/phantom-engine) - A 2D engine that draws scenes, text and vector shapes in a terminal pane
